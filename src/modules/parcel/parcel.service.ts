@@ -3,11 +3,22 @@ import { IParcel } from "./parcel.interface";
 import { Parcel } from "./parcel.model";
 
 export const ParcelService = {
-  create: async (payload: Partial<IParcel>) => {
-    const parcel = await Parcel.create(payload);
-    return parcel;
-  },
+  // create: async (payload: Partial<IParcel>) => {
+  //   const parcel = await Parcel.create(payload);
+  //   return parcel;
+  // },
+create: async (payload: Partial<IParcel>) => {
+  // Convert senderId and assignedTo to ObjectId if they exist
+  if (payload.senderId && typeof payload.senderId === "string") {
+    payload.senderId = new Types.ObjectId(payload.senderId);
+  }
+  if (payload.assignedTo && typeof payload.assignedTo === "string") {
+    payload.assignedTo = new Types.ObjectId(payload.assignedTo);
+  }
 
+  const parcel = await Parcel.create(payload);
+  return parcel;
+},
   getAll: async () => {
     const parcels = await Parcel.find().populate("senderId assignedTo", "-password");
     return parcels;

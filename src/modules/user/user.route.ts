@@ -4,6 +4,7 @@ import { validRequest } from "../../middlewares/validRequest";
 import { userValidation } from "./user.validation";
 import { checkAuth } from "../../middlewares/auth.middleware";
 import { AuthController } from "../auth/auth.controller";
+import { User } from "./user.model";
 
 const router = express.Router();
 router.post("/register", validRequest(userValidation), registerUser);
@@ -12,8 +13,16 @@ router.post("/login", AuthController.loginUser);
 // =======================
 // Protected Routes (Any logged-in user)
 // =======================
-router.get("/me", checkAuth("sender", "receiver", "admin"), (req, res) => {
-  res.json({ success: true, user: req.user });
+router.get("/me", checkAuth("sender", "receiver", "admin"), async (req, res, next) => {
+  try {
+    const user = await User.findById(req?.user?.id).select("-password");
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+    res.json({ success: true, user });
+  } catch (err) {
+    next(err);
+  }
 });
 
 // =======================

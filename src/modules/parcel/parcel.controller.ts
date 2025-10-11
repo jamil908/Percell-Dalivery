@@ -3,6 +3,7 @@ import { sendResponse } from "../../utils/sendResponse";
 import httpStatus from "http-status-codes";
 import { catchAsync } from "../../utils/catchAsync";
 import { ParcelService } from "./parcel.service";
+import { Types } from "mongoose";
 
 export const ParcelController = {
   createParcel: catchAsync(async (req: Request, res: Response, next: NextFunction) => {
@@ -11,9 +12,17 @@ export const ParcelController = {
     if (!senderId) {
       throw new Error("Logged-in user ID not found");
     }
+    const { receiverId, receiverName, receiverAddress, receiverPhone, weight } = req.body;
 
-    const parcel = await ParcelService.create({ ...req.body, senderId });
-
+    const parcel = await ParcelService.create({
+      senderId: new Types.ObjectId(senderId),      // convert to ObjectId
+      receiverId: new Types.ObjectId(receiverId),  // convert to ObjectId
+      receiverName,
+      receiverAddress,
+      receiverPhone,
+      weight,
+      status: req.body.status || "pending",
+    });
     sendResponse(res, {
       success: true,
       statusCode: httpStatus.CREATED,

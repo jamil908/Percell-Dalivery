@@ -6,7 +6,10 @@ import { globalError } from "./middlewares/globalError";
 
 export const app: Application = express();
 
-app.use(cors());
+app.use(cors({
+origin: ["http://localhost:4000", "http://localhost:4001"],
+  credentials: true,
+}));
 app.use(express.json());
 
 // test route

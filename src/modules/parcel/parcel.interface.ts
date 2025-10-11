@@ -5,6 +5,8 @@ import { TParcelStatus } from "../../constants/user";
 
 export interface IParcel extends Document {
   senderId: Types.ObjectId;
+  receiverId: Types.ObjectId;
+
   receiverName: string;
   receiverAddress: string;
   receiverPhone: string;

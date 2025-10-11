@@ -24,7 +24,7 @@ export const updateUserRole = async (req: Request, res: Response, next: NextFunc
     const { role } = req.body;
 
     // Validate role
-    const validRoles = ["admin", "sender", "receiver"];
+    const validRoles = ["admin", "sender", "receiver","customer"];
     if (!validRoles.includes(role)) {
       return res.status(400).json({ success: false, message: "Invalid role" });
     }

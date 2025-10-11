@@ -16,6 +16,7 @@ const registerUser = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+
 const loginUser = catchAsync(async (req: Request, res: Response) => {
   const { user, tokens } = await AuthService.login(req.body);
 
@@ -40,11 +41,17 @@ const refreshToken = catchAsync(async (req: Request, res: Response) => {
   const accessToken =
     await AuthService.refreshAccessToken(refreshToken);
 
-  res.cookie("accessToken", accessToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-  });
+  // res.cookie("accessToken", accessToken, {
+  //   httpOnly: true,
+  //   secure: process.env.NODE_ENV === "production",
+  //   sameSite: "lax",
+  // });
+res.cookie("accessToken", accessToken, {
+  httpOnly: true,
+  secure: false, // development এ false
+  sameSite: "lax",
+});
+
 
   sendResponse(res, {
     statusCode: httpStatus.OK,

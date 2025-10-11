@@ -5,18 +5,31 @@ import { User } from "../user/user.model";
 import { IUser } from "../user/user.interface";
 import { createUserTokens, newCreateRefreshTokenWithAccessToken } from "../../utils/userToken";
 
+// const register = async (payload: IUser) => {
+//   const isExist = await User.findOne({ email: payload.email });
+//   if (isExist) {
+//     throw new AppError(httpStatus.BAD_REQUEST, "Email already in use");
+//   }
+
+//   const hashedPassword = await bcrypt.hash(payload.password, 10);
+
+//   const newUser = await User.create({
+//     ...payload,
+//     password: hashedPassword,
+//     role: payload.role || "customer", // default role
+//   });
+
+//   return newUser;
+// };
 const register = async (payload: IUser) => {
   const isExist = await User.findOne({ email: payload.email });
   if (isExist) {
     throw new AppError(httpStatus.BAD_REQUEST, "Email already in use");
   }
 
-  const hashedPassword = await bcrypt.hash(payload.password, 10);
-
   const newUser = await User.create({
     ...payload,
-    password: hashedPassword,
-    role: payload.role || "customer", // default role
+    role: payload.role || "customer",
   });
 
   return newUser;
