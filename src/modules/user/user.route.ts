@@ -7,8 +7,8 @@ import { AuthController } from "../auth/auth.controller";
 import { User } from "./user.model";
 
 const router = express.Router();
-router.post("/register", validRequest(userValidation), registerUser);
-router.post("/login", AuthController.loginUser);
+// router.post("/auth/register", validRequest(userValidation), registerUser);
+// router.post("/auth/login", AuthController.loginUser);
 
 // =======================
 // Protected Routes (Any logged-in user)
@@ -37,13 +37,13 @@ router.patch(
 );
 router.patch(
   "/block/:id",
-  checkAuth("admin"),  // তোমার নতুন checkAuth middleware
+  checkAuth("admin"),  // checkAuth middleware
   updateUserBlockStatus
 );
 // Admin-only delete route
 router.delete(
   "/:id",
-  checkAuth("admin"),  // নতুন checkAuth middleware ব্যবহার
+  checkAuth("admin"),  //  checkAuth middleware ব্যবহার
   deleteUser
 );
 

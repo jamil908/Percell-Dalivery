@@ -5,7 +5,14 @@ import parcelRoutes from "../modules/parcel/parcel.route";
 
 const router = express.Router();
 
+console.log("📍 Registering Auth Routes...");
+console.log("📍 Registering User Routes...");
+console.log("📍 Registering Parcel Routes...");
+
 router.use("/users", userRoutes);
 router.use("/auth", AuthRoutes);
 router.use("/parcels", parcelRoutes);
+
+console.log("✅ All routes registered!");
+
 export default router;
